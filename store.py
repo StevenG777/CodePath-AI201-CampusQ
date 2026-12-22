@@ -63,7 +63,10 @@ class _OnnxEmbedder:
     def __init__(self):
         from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
 
-        self._ef = ONNXMiniLM_L6_V2()
+        # I choose CPU Execution Provider instead of the default option (Core ML) as the default used 8.5 GB for running memory and much slower runtime
+        self._ef = ONNXMiniLM_L6_V2(
+            preferred_providers=["CPUExecutionProvider"]
+        )
 
     def encode(self, texts, show_progress_bar: bool = False):
         return [vector.tolist() for vector in self._ef(list(texts))]
